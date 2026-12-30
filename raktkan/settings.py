@@ -155,6 +155,12 @@ if os.getenv("VERCEL"):
     CSRF_COOKIE_SECURE = SESSION_COOKIE_SECURE = True
     if DEMO:
         ROOT_URLCONF = "portfolio"
-        DATABASES["default"]["NAME"] = ":memory:"
+        if os.getenv("PORTFOLIO_DATABASE_URL"):
+            DATABASES["default"] = dj_database_url.parse(
+                os.environ["PORTFOLIO_DATABASE_URL"], ssl_require=True, conn_max_age=0
+            )
+            DATABASES["default"]["OPTIONS"].update(connect_timeout=8, prepare_threshold=None)
+        else:
+            DATABASES["default"]["NAME"] = ":memory:"
     else:
         DATABASES["default"] = dj_database_url.parse(os.environ["DATABASE_URL"], ssl_require=True)
