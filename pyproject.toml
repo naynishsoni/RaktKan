@@ -1,2 +1,18 @@
+[project]
+name = "raktkan"
+version = "1.0.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "Django>=5.1,<6",
+  "python-dotenv",
+  "geopy",
+  "feedparser",
+  "pytz",
+  "Pillow",
+  "dj-database-url",
+  "psycopg[binary]",
+  "django-widget-tweaks"
+]
+
 [tool.vercel]
 entrypoint = "raktkan.wsgi:application"

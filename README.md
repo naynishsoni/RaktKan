@@ -1,5 +1,9 @@
 # RaktKan
 
+[Live site](https://raktkan.vercel.app) · [Interactive demo](https://raktkan.vercel.app/demo/)
+
+The public demo uses fictional examples. Filter sample donors by blood group. Accounts and requests are disabled.
+
 A Django blood donation platform. Recipients create blood requests and search for registered donors by blood group and distance. Donors manage profiles and donation history.
 
 - [Donor workflows](./donors) and [recipient search](./recipients)
