@@ -21,3 +21,11 @@ python manage.py runserver
 Use fictional records only. No live user database, private uploads or service credentials are included.
 
 The optional CSV import scripts require your own local files. They are not needed for normal startup.
+
+## Vercel deployment
+
+Import this repository with the Django preset. Use Python 3.12 and set a unique `SECRET_KEY` and a dedicated PostgreSQL `DATABASE_URL` in the project environment. Configure the service keys in `.env.example` separately. For a custom domain set `PUBLIC_HOST` to its hostname.
+
+Run `python manage.py migrate` from a trusted environment with the deployment settings and database selected before serving traffic. Vercel collects static assets automatically. Use external storage for persistent uploads. Use sample data only.
+
+Without DATABASE_URL on Vercel, only the public homepage and a sample interaction at /demo/ are available. No accounts or personal records are stored.

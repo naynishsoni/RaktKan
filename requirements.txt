@@ -4,3 +4,6 @@ geopy
 feedparser
 pytz
 Pillow
+dj-database-url
+psycopg[binary]
+django-widget-tweaks
