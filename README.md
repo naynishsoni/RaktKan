@@ -1,8 +1,8 @@
 # RaktKan
 
-[Live site](https://raktkan.vercel.app) · [Interactive demo](https://raktkan.vercel.app/demo/)
+[Live site](https://raktkan.vercel.app) · [Interactive demo](https://raktkan.vercel.app/demo/) · [Account](https://raktkan.vercel.app/account/)
 
-The public demo uses fictional examples. Filter sample donors by blood group. Accounts and requests are disabled.
+The public demo reads fictional samples. Sign in to save, update or clear a fictional donor or recipient preference. No requests are sent to real donors.
 
 A Django blood donation platform. Recipients create blood requests and search for registered donors by blood group and distance. Donors manage profiles and donation history.
 
@@ -36,4 +36,6 @@ Import this repository with the Django preset. Use Python 3.12 and set a unique 
 
 Run `python manage.py migrate` from a trusted environment with the deployment settings and database selected before serving traffic. Vercel collects static assets automatically. Use external storage for persistent uploads. Use sample data only.
 
-Without the full application's DATABASE_URL on Vercel, only the public homepage and a sample interaction at /demo/ are available. No accounts or personal records are stored.
+### Portfolio accounts
+
+The account page uses Neon Auth email codes for registration and sign-in. Use fictional records only. For a separate deployment, replace the origin and auth URL in `member.py` and register the origin with your own Neon Auth instance. Set a unique random `MEMBER_SIGNING_KEY` and a separate `MEMBER_DATABASE_URL` as sensitive server variables. Use a PostgreSQL role with schema usage and SELECT, INSERT, UPDATE and DELETE only on `member_area.state`. The table needs `owner_id text primary key`, `payload jsonb not null` and `updated_at timestamptz not null default now()`.

@@ -26,7 +26,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 DEMO = bool(os.getenv("VERCEL") and not os.getenv("DATABASE_URL"))
 if DEMO:
     from django.core.management.utils import get_random_secret_key
-    SECRET_KEY = get_random_secret_key()
+    SECRET_KEY = os.getenv("MEMBER_SIGNING_KEY") or get_random_secret_key()
 else:
     SECRET_KEY = os.environ["SECRET_KEY"]
 

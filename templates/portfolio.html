@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RaktKan | Portfolio demo</title>
 <style>body{margin:10vh auto;max-width:640px;padding:24px;font:17px/1.6 system-ui;color:#19253d;background:#f6f8fc}h1{line-height:1.15}a{color:#3744af}nav{display:flex;gap:12px}nav a,section{padding:12px 20px;background:white;border-radius:12px;margin:8px 0;display:flex;justify-content:space-between}.active{background:#3744af;color:white}label{cursor:pointer}input{accent-color:#3744af}p{color:#50617a}</style>
-<a href="/">← RaktKan</a> · Portfolio demo{% if live %} · PostgreSQL{% endif %}
+<a href="/">← RaktKan</a> · <a href="/account/">My account</a> · Portfolio demo{% if live %} · PostgreSQL{% endif %}
 <h1>Find nearby donors</h1><p>Try the 50 km search with four fictional donors around Indore. Only records matching the selected group and distance appear below.</p>
 <nav>{% for g in groups %}<a href="?group={{ g|urlencode }}" {% if group == g %}class="active"{% endif %}>{{ g }}</a>{% endfor %}</nav>
 {% for i,g,d in donors %}{% if group == g and d <= 50 %}<section><b>Sample donor {{ i }} · {{ g }}</b><span>{{ d }} km away</span></section>{% endif %}{% endfor %}
-<p>Sample data only. No accounts or requests are saved.</p><a href="https://github.com/naynishsoni/RaktKan">View the source on GitHub</a></html>
+<p>Use My account to save a sample preference. This search uses fictional records.</p><a href="https://github.com/naynishsoni/RaktKan">View the source on GitHub</a></html>

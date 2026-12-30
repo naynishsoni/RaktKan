@@ -1,3 +1,4 @@
+import member
 from django.db import connection
 from django.shortcuts import render
 from django.urls import path
@@ -26,5 +27,5 @@ def demo(request):
     return render(request, "portfolio.html", {"group": group, "donors": donors, "groups": sorted({row[0] for row in samples}), "live": connection.vendor == "postgresql"})
 
 
-urlpatterns = [path("", home, name="home"), path("demo/", demo)]
-urlpatterns += [path("demo/", demo, name=label) for label in ['admin_login', 'blogs', 'donation_drive', 'donor_login', 'donor_register', 'feedback', 'find_blood_bank', 'recipient_login', 'recipient_register']]
+urlpatterns = [path("account/", member.page), path("api/member", member.api), path("", home, name="home"), path("demo/", demo)]
+urlpatterns += [path("account/", member.page, name=label) if label.endswith(("login","register")) else path("demo/", demo, name=label) for label in ['admin_login', 'blogs', 'donation_drive', 'donor_login', 'donor_register', 'feedback', 'find_blood_bank', 'recipient_login', 'recipient_register']]
